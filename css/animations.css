@@ -1,0 +1,78 @@
+/* ==============================================
+   ANIMATIONS
+   ============================================== */
+@keyframes dropdown-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropdown-enter-upwards {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-enter {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes critical-screen-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes text-pulse {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-light {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes row-done-glow {
+  0% {
+    box-shadow: 0 0 0px transparent;
+    background-color: var(--bg-surface-hover);
+  }
+  30% {
+    box-shadow: 0 0 15px var(--neon-green-glow);
+    background-color: var(--neon-green-dim);
+  }
+  100% {
+    box-shadow: 0 0 0px transparent;
+    background-color: transparent;
+  }
+}

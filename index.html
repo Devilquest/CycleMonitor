@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Client-side recurring task tracker. Set how often each task repeats and monitor how much time is left before it is due again.">
+  <title>Cycle Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="css/base.css?v=1.0.0">
+  <link rel="stylesheet" href="css/layout.css?v=1.0.0">
+  <link rel="stylesheet" href="css/buttons.css?v=1.0.0">
+  <link rel="stylesheet" href="css/tasks.css?v=1.0.0">
+  <link rel="stylesheet" href="css/dropdown.css?v=1.0.0">
+  <link rel="stylesheet" href="css/datepicker.css?v=1.0.0">
+  <link rel="stylesheet" href="css/modals.css?v=1.0.0">
+  <link rel="stylesheet" href="css/animations.css?v=1.0.0">
+  <link rel="stylesheet" href="css/responsive.css?v=1.0.0">
+  <script type="module" src="js/app.js?v=1.0.0"></script>
+</head>
+<body>
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="icon-bolt" viewBox="0 0 448 512">
+      <path d="M338.8-9.9c11.9 8.6 16.3 24.2 10.9 37.8L271.3 224 416 224c13.5 0 25.5 8.4 30.1 21.1s.7 26.9-9.6 35.5l-288 240c-11.3 9.4-27.4 9.9-39.3 1.3s-16.3-24.2-10.9-37.8L176.7 288 32 288c-13.5 0-25.5-8.4-30.1-21.1s-.7-26.9 9.6-35.5l288-240c11.3-9.4 27.4-9.9 39.3-1.3z"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 448 512">
+      <path d="M128 0c17.7 0 32 14.3 32 32v32h128V32c0-17.7 14.3-32 32-32s32 14.3 32 32v32h32c35.3 0 64 28.7 64 64v288c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128c0-35.3 28.7-64 64-64h32V32c0-17.7 14.3-32 32-32zM64 240v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm128 0v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16h-32zM64 368v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16h-32zm112 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16z"/>
+    </symbol>
+  </svg>
+  <main class="app-container">
+
+    <header class="app-header">
+      <div class="logo-container">
+        <div class="logo-title-row">
+          <img src="img/favicon.ico" alt="Logo" class="header-icon" width="28" height="28">
+          <span class="glitch-text">CYCLE_MONITOR</span>
+        </div>
+        <span class="system-status">SYS_STATUS: <span id="global-status-text" class="status-safe">OPERATIONAL</span></span>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stat-box">
+          <span class="stat-label">TOTAL TASKS</span>
+          <span id="stat-total" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ON TRACK</span>
+          <span id="stat-safe" class="stat-value text-safe">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">WARNING STATE</span>
+          <span id="stat-warning" class="stat-value text-warning">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">CRITICAL ALERT</span>
+          <span id="stat-critical" class="stat-value text-critical">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">OVERDUE</span>
+          <span id="stat-overdue" class="stat-value text-critical">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="console-section">
+      <h2 class="section-title">// REGISTER NEW TASK</h2>
+      <form id="add-task-form" class="add-form" novalidate>
+        <div class="input-row">
+          <div class="input-group name-group">
+            <label for="task-name">TASK NAME</label>
+            <input type="text" id="task-name" name="name" placeholder="e.g. Oil change" maxlength="100" required autocomplete="off">
+          </div>
+
+          <div class="input-group">
+            <label for="task-category">CATEGORY (OPTIONAL)</label>
+            <div id="task-category-box" class="cyber-dropdown cyber-combobox">
+              <input type="text" id="task-category" name="category" placeholder="e.g. Car" maxlength="40" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="task-detail">DETAIL (OPTIONAL)</label>
+            <input type="text" id="task-detail" name="detail" placeholder="e.g. Local garage" maxlength="100" autocomplete="off">
+          </div>
+
+          <div class="input-group interval-group">
+            <div class="label-row">
+              <label for="task-interval-value">EVERY</label>
+              <div class="quick-presets">
+                <button type="button" class="preset-btn" tabindex="-1" data-value="12" data-unit="hours">12h</button>
+                <button type="button" class="preset-btn" tabindex="-1" data-value="1" data-unit="weeks">1w</button>
+                <button type="button" class="preset-btn" tabindex="-1" data-value="30" data-unit="days">30d</button>
+                <button type="button" class="preset-btn" tabindex="-1" data-value="3" data-unit="months">3m</button>
+                <button type="button" class="preset-btn" tabindex="-1" data-value="6" data-unit="months">6m</button>
+                <button type="button" class="preset-btn" tabindex="-1" data-value="1" data-unit="years">1y</button>
+              </div>
+            </div>
+            <div class="interval-input-wrapper">
+              <input type="number" id="task-interval-value" name="intervalValue" value="6" min="1" max="999" step="1" inputmode="numeric" required aria-label="Repeat interval amount">
+              <div id="task-interval-unit" class="cyber-dropdown"></div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="task-last-done">LAST DONE (OPTIONAL)</label>
+            <div id="task-last-done-box" class="cyber-datepicker"></div>
+          </div>
+
+          <div class="input-group submit-group">
+            <button type="submit" class="cyber-btn">
+              <span>ADD_TASK</span>
+            </button>
+            <button type="button" id="debug-random-btn" class="cyber-btn debug-rnd-btn hidden" title="DEBUG: Add Random Task">
+              <span>+ RND</span>
+            </button>
+          </div>
+        </div>
+        <div id="form-error" class="error-msg form-error" role="alert" aria-live="polite" aria-hidden="true">
+          <div class="error-msg-inner">
+            <p class="error-msg-text"></p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-header">
+        <h2 class="section-title">// MONITORING ACTIVE TASKS</h2>
+        <div class="header-controls">
+          <div class="sort-controls">
+            <label for="filter-category-btn">CATEGORY:</label>
+            <div id="filter-category" class="cyber-dropdown compact align-right"></div>
+          </div>
+          <div class="sort-controls">
+            <label for="sort-by-btn">SORT_BY:</label>
+            <div id="sort-by" class="cyber-dropdown compact align-right"></div>
+            <button id="sort-order-btn" class="cyber-btn icon-btn" title="Toggle Sort Order">▲ ASC</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tasks-list-header">
+        <div>TASK / CATEGORY</div>
+        <div>REPEATS EVERY</div>
+        <div>LAST DONE</div>
+        <div>TIME UNTIL DUE</div>
+        <div>SYS_ACTIONS</div>
+      </div>
+
+      <div id="tasks-list" class="tasks-list"></div>
+    </section>
+
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>DATABASE: LOCAL_STORAGE</span>
+        <span class="footer-divider">|</span>
+        <span>SYS_VER: v1.0.0</span>
+        <span class="footer-divider">|</span>
+        <span>Made with <span class="neon-heart">♥</span> by <a href="https://github.com/Devilquest" class="author-link" target="_blank" rel="noopener noreferrer">Devilquest</a></span>
+      </div>
+      <div class="footer-right">
+        <span>SYS_TIME: <span id="current-system-time">00:00:00</span></span>
+        <span class="footer-divider">|</span>
+        <button type="button" id="theme-toggle-btn" class="theme-switch" aria-pressed="true" title="Change theme" aria-label="Change theme">
+          <span class="theme-switch-icon theme-switch-icon-light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-switch-icon theme-switch-icon-dark" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="12" height="12" fill="currentColor"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+          </span>
+          <span class="theme-switch-indicator" aria-hidden="true"></span>
+        </button>
+        <button id="settings-btn" class="settings-btn" title="System Settings" aria-label="Open Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="14" height="14" fill="currentColor"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>
+        </button>
+      </div>
+    </footer>
+
+    <div id="custom-alert-modal" class="cyber-modal hidden">
+      <div class="cyber-modal-content">
+        <h3 class="cyber-modal-title">// WARNING_SYS</h3>
+        <p id="custom-alert-text" class="cyber-modal-text">ARE YOU SURE?</p>
+        <div class="cyber-modal-actions">
+          <button id="custom-alert-cancel" class="cyber-btn secondary-btn">CANCEL</button>
+          <button id="custom-alert-confirm" class="cyber-btn danger-btn">CONFIRM</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="edit-task-modal" class="cyber-modal cyber-modal-scrollable hidden">
+      <div class="cyber-modal-content settings-modal-content edit-modal-content">
+        <h3 class="cyber-modal-title settings-title">// EDIT_TASK</h3>
+
+        <div id="edit-error" class="error-msg edit-error" role="alert" aria-live="polite" aria-hidden="true">
+          <div class="error-msg-inner">
+            <p class="error-msg-text"></p>
+          </div>
+        </div>
+
+        <form id="edit-task-form" novalidate>
+          <div class="settings-form">
+            <div class="input-group">
+              <label for="edit-name">TASK NAME</label>
+              <input type="text" id="edit-name" maxlength="100" required autocomplete="off">
+            </div>
+
+            <div class="edit-form-row">
+              <div class="input-group">
+                <label for="edit-category">CATEGORY (OPTIONAL)</label>
+                <div id="edit-category-box" class="cyber-dropdown cyber-combobox">
+                  <input type="text" id="edit-category" maxlength="40" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="edit-detail">DETAIL (OPTIONAL)</label>
+                <input type="text" id="edit-detail" maxlength="100" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="edit-form-row">
+              <div class="input-group">
+                <label for="edit-interval-value">EVERY</label>
+                <div class="interval-input-wrapper">
+                  <input type="number" id="edit-interval-value" min="1" max="999" step="1" inputmode="numeric" required aria-label="Repeat interval amount">
+                  <div id="edit-interval-unit" class="cyber-dropdown"></div>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="edit-last-done">LAST DONE</label>
+                <div id="edit-last-done-box" class="cyber-datepicker"></div>
+              </div>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <label class="checkbox-row" for="edit-custom-thresholds">
+              <input type="checkbox" id="edit-custom-thresholds">
+              <span>USE CUSTOM ALERT THRESHOLDS FOR THIS TASK</span>
+            </label>
+
+            <div id="edit-thresholds-fields" class="settings-threshold-row hidden">
+              <div class="settings-group">
+                <label for="edit-warning" class="settings-label">WARNING (% LEFT)</label>
+                <div class="settings-number-wrapper">
+                  <input type="number" id="edit-warning" class="settings-input" min="2" max="99" inputmode="numeric">
+                  <div class="settings-spin-buttons">
+                    <button type="button" class="spin-btn spin-up" tabindex="-1" aria-label="Increase value">▲</button>
+                    <button type="button" class="spin-btn spin-down" tabindex="-1" aria-label="Decrease value">▼</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-group">
+                <label for="edit-critical" class="settings-label">CRITICAL (% LEFT)</label>
+                <div class="settings-number-wrapper">
+                  <input type="number" id="edit-critical" class="settings-input" min="1" max="98" inputmode="numeric">
+                  <div class="settings-spin-buttons">
+                    <button type="button" class="spin-btn spin-up" tabindex="-1" aria-label="Increase value">▲</button>
+                    <button type="button" class="spin-btn spin-down" tabindex="-1" aria-label="Decrease value">▼</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-divider"></div>
+          </div>
+
+          <div class="cyber-modal-actions settings-actions">
+            <button type="button" id="edit-cancel-btn" class="cyber-btn secondary-btn">CANCEL</button>
+            <button type="submit" class="cyber-btn">SAVE</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="settings-modal" class="cyber-modal hidden">
+      <div class="cyber-modal-content settings-modal-content">
+        <button type="button" id="settings-close-btn" class="modal-close-btn" title="Close Settings" aria-label="Close Settings">&times;</button>
+        <h3 class="cyber-modal-title settings-title">// SYSTEM_CONFIG</h3>
+
+        <div id="settings-error" class="error-msg settings-error" role="alert" aria-live="polite" aria-hidden="true">
+          <div class="error-msg-inner">
+            <p class="error-msg-text"></p>
+          </div>
+        </div>
+
+        <div class="settings-form settings-panel-form">
+          <div class="settings-section">
+            <div class="settings-section-header">
+              <span class="settings-section-title">ALERT THRESHOLDS</span>
+              <button type="button" id="settings-reset-btn" class="settings-reset-link">[RESET DEFAULTS]</button>
+            </div>
+
+            <div class="settings-threshold-row">
+              <div class="settings-group">
+                <label for="settings-warning" class="settings-label">WARNING (% LEFT)</label>
+                <div class="settings-number-wrapper">
+                  <input type="number" id="settings-warning" class="settings-input" min="2" max="99" inputmode="numeric">
+                  <div class="settings-spin-buttons">
+                    <button type="button" class="spin-btn spin-up" tabindex="-1" aria-label="Increase value">▲</button>
+                    <button type="button" class="spin-btn spin-down" tabindex="-1" aria-label="Decrease value">▼</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-group">
+                <label for="settings-critical" class="settings-label">CRITICAL (% LEFT)</label>
+                <div class="settings-number-wrapper">
+                  <input type="number" id="settings-critical" class="settings-input" min="1" max="98" inputmode="numeric">
+                  <div class="settings-spin-buttons">
+                    <button type="button" class="spin-btn spin-up" tabindex="-1" aria-label="Increase value">▲</button>
+                    <button type="button" class="spin-btn spin-down" tabindex="-1" aria-label="Decrease value">▼</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="settings-hint">EXAMPLE: WITH 25%, A TASK THAT REPEATS EVERY 30 DAYS TURNS TO WARNING WHEN 7.5 DAYS ARE LEFT. CAN BE OVERRIDDEN PER TASK.</p>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-section">
+            <span class="settings-section-title">CALENDAR</span>
+            <div class="settings-row-inline">
+              <span class="settings-label">WEEK STARTS ON</span>
+              <div class="segmented-toggle" role="group" aria-label="First day of the week">
+                <button type="button" class="segmented-btn" data-week-start="sunday" aria-pressed="false">SUNDAY</button>
+                <button type="button" class="segmented-btn active" data-week-start="monday" aria-pressed="true">MONDAY</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-section">
+            <span class="settings-section-title">DATA MANAGEMENT</span>
+            <div class="settings-data-actions">
+              <button type="button" id="settings-export-btn" class="cyber-btn">EXPORT DATA</button>
+              <button type="button" id="settings-import-btn" class="cyber-btn secondary-btn">IMPORT DATA</button>
+              <input type="file" id="settings-import-file" accept=".json" class="hidden">
+            </div>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-section">
+            <span class="settings-section-title danger-section-title">DANGER ZONE</span>
+            <button type="button" id="settings-clear-btn" class="cyber-btn danger-btn clear-data-btn">CLEAR ALL DATA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="clear-data-modal" class="cyber-modal hidden">
+      <div class="cyber-modal-content">
+        <h3 class="cyber-modal-title">// CLEAR_ALL_DATA</h3>
+        <p class="cyber-modal-text">THIS WILL PERMANENTLY DELETE ALL TASKS, CATEGORIES, FILTERS, AND THRESHOLD SETTINGS.</p>
+        <form id="clear-data-form" novalidate>
+          <div class="clear-confirm-group">
+            <label for="clear-data-input">TYPE <strong>DELETE</strong> TO CONFIRM</label>
+            <input type="text" id="clear-data-input" placeholder="DELETE" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="cyber-modal-actions">
+            <button type="button" id="clear-data-cancel" class="cyber-btn secondary-btn">CANCEL</button>
+            <button type="submit" id="clear-data-confirm" class="cyber-btn danger-btn" disabled>DELETE ALL</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

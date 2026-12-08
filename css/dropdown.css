@@ -1,0 +1,191 @@
+/* ==============================================
+   CUSTOM DROPDOWN TRIGGER
+   ============================================== */
+.cyber-dropdown {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.cyber-dropdown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  height: 34px;
+  padding: 0.4rem 0.6rem;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--border-radius);
+  color: var(--neon-text);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cyber-dropdown-btn:focus-visible,
+.cyber-dropdown.open .cyber-dropdown-btn {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan-dim);
+}
+
+.cyber-dropdown-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cyber-dropdown-caret {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--neon-text-dim);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cyber-dropdown.open .cyber-dropdown-caret {
+  transform: rotate(180deg);
+  color: var(--neon-cyan);
+}
+
+.cyber-dropdown.compact {
+  flex-shrink: 0;
+}
+
+.cyber-dropdown.compact .cyber-dropdown-btn {
+  height: auto;
+  min-width: 120px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+.cyber-combobox input[type="text"] {
+  padding-right: 1.6rem;
+}
+
+.cyber-combobox .cyber-dropdown-caret {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  margin-top: -0.5em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ==============================================
+   CUSTOM DROPDOWN PANEL
+   ============================================== */
+.cyber-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  max-width: 320px;
+  max-height: 240px;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--neon-cyan);
+  border-radius: var(--border-radius);
+  box-shadow: 0 0 15px var(--neon-cyan-glow), 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  animation: dropdown-enter 0.15s ease-out;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-text-dim) transparent;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.cyber-dropdown-panel.open-upwards {
+  top: auto;
+  bottom: calc(100% + 4px);
+  animation: dropdown-enter-upwards 0.15s ease-out;
+}
+
+.cyber-dropdown.align-right .cyber-dropdown-panel {
+  left: auto;
+  right: 0;
+}
+
+.cyber-dropdown.compact .cyber-dropdown-panel {
+  font-size: 0.75rem;
+}
+
+.cyber-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  color: var(--neon-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cyber-dropdown-item + .cyber-dropdown-item {
+  border-top: 1px solid var(--border-neon);
+}
+
+.cyber-dropdown-item.highlighted {
+  background-color: var(--neon-cyan-dim);
+}
+
+.cyber-dropdown-item.selected .cyber-dropdown-label {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 5px var(--neon-cyan-glow);
+}
+
+.cyber-dropdown-item.create .cyber-dropdown-label {
+  color: var(--neon-green);
+}
+
+.cyber-dropdown-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cyber-dropdown-count {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  color: var(--neon-text-dim);
+}
+
+.cyber-dropdown-delete {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--neon-text-dim);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cyber-dropdown-delete:hover {
+  color: var(--neon-red);
+  border-color: var(--neon-red);
+  background-color: var(--neon-red-dim);
+}
+
+.cyber-dropdown-delete.disabled,
+.cyber-dropdown-delete.disabled:hover {
+  color: var(--neon-text-dim);
+  border-color: transparent;
+  background-color: transparent;
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cyber-dropdown-empty {
+  padding: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--neon-text-dim);
+  line-height: 1.4;
+}

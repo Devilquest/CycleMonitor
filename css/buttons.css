@@ -1,0 +1,205 @@
+/* ==============================================
+   CYBER BUTTON SYSTEM
+   ============================================== */
+.cyber-btn {
+  position: relative;
+  padding: 0.4rem 1.2rem;
+  background-color: var(--neon-cyan-dim);
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+  box-shadow: 0 0 5px var(--neon-cyan-glow);
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cyber-btn:hover,
+.cyber-btn:focus-visible {
+  background-color: var(--neon-cyan);
+  color: var(--bg-deep);
+  box-shadow: 0 0 15px var(--neon-cyan);
+  text-shadow: none;
+}
+
+.cyber-btn:active {
+  transform: scale(0.98);
+}
+
+.secondary-btn {
+  background-color: transparent;
+  border-color: var(--neon-text-dim);
+  color: var(--neon-text-dim);
+  box-shadow: none;
+}
+
+.secondary-btn:hover,
+.secondary-btn:focus-visible {
+  background-color: var(--neon-text-dim);
+  color: var(--bg-deep);
+  box-shadow: 0 0 10px var(--neon-text-dim);
+}
+
+.danger-btn {
+  background-color: var(--neon-red-dim);
+  border-color: var(--neon-red);
+  color: var(--neon-red);
+  box-shadow: 0 0 5px var(--neon-red-glow);
+}
+
+.danger-btn:hover,
+.danger-btn:focus-visible {
+  background-color: var(--neon-red);
+  color: var(--bg-deep);
+  box-shadow: 0 0 15px var(--neon-red);
+}
+
+.danger-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.danger-btn:disabled:hover {
+  background-color: var(--neon-red-dim);
+  color: var(--neon-red);
+  box-shadow: none;
+}
+
+.icon-btn {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  height: auto;
+  min-width: 60px;
+}
+
+.debug-rnd-btn {
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--neon-text-dim);
+  color: var(--neon-text-dim);
+  padding: 0.4rem 0.5rem;
+  box-shadow: none;
+}
+
+.cyber-btn.debug-rnd-btn:hover {
+  background-color: transparent;
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 5px var(--neon-cyan-dim);
+}
+
+/* ==============================================
+   ROW ACTION BUTTONS
+   ============================================== */
+.btn-done-group {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: 28px;
+}
+
+.btn-done,
+.btn-done-chevron,
+.btn-edit,
+.btn-delete {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  background-color: var(--row-btn-dim);
+  border: 1px solid var(--row-btn-color);
+  color: var(--row-btn-color);
+  box-shadow: 0 0 var(--row-btn-glow-size, 3px) var(--row-btn-glow);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-done:hover,
+.btn-done:focus-visible,
+.btn-done-chevron:hover,
+.btn-done-chevron:focus-visible,
+.btn-edit:hover,
+.btn-edit:focus-visible,
+.btn-delete:hover,
+.btn-delete:focus-visible {
+  background-color: var(--row-btn-color);
+  color: var(--bg-deep);
+  box-shadow: 0 0 var(--row-btn-hover-glow, 8px) var(--row-btn-color);
+}
+
+.btn-done:active,
+.btn-done-chevron:active,
+.btn-edit:active,
+.btn-delete:active {
+  transform: scale(0.96);
+}
+
+.btn-done {
+  --row-btn-color: var(--neon-green);
+  --row-btn-dim: var(--neon-green-dim);
+  --row-btn-glow: var(--neon-green-glow);
+  --row-btn-glow-size: 4px;
+  --row-btn-hover-glow: 10px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px 0 0 3px;
+}
+
+.btn-done-chevron {
+  --row-btn-color: var(--neon-green);
+  --row-btn-dim: var(--neon-green-dim);
+  --row-btn-glow: var(--neon-green-glow);
+  --row-btn-glow-size: 4px;
+  --row-btn-hover-glow: 10px;
+  padding: 0 0.35rem;
+  font-size: 0.6rem;
+  border-left: 1px solid rgba(57, 255, 20, 0.3);
+  border-radius: 0 3px 3px 0;
+  justify-content: center;
+}
+
+.btn-edit {
+  --row-btn-color: var(--neon-cyan);
+  --row-btn-dim: var(--neon-cyan-dim);
+  --row-btn-glow: var(--neon-cyan-glow);
+  padding: 0.3rem 0.5rem;
+}
+
+.btn-delete {
+  --row-btn-color: var(--neon-red);
+  --row-btn-dim: var(--neon-red-dim);
+  --row-btn-glow: var(--neon-red-glow);
+  padding: 0.3rem 0.5rem;
+}
+
+.debug-small-btn {
+  background-color: transparent;
+  border: 1px dashed var(--neon-text-dim);
+  color: var(--neon-text-dim);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  font-family: var(--font-display);
+  font-weight: bold;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.debug-small-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  background-color: var(--neon-cyan-dim);
+}

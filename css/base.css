@@ -1,0 +1,113 @@
+/* ==============================================
+   BASE SYSTEM STYLES
+   ============================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--neon-text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.3s ease;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border: 3px solid var(--neon-red);
+  box-shadow: inset 0 0 30px var(--neon-red-glow);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+body.critical-alert-active::after {
+  opacity: 1;
+  animation: critical-screen-pulse 2s infinite ease-in-out;
+}
+
+input,
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ==============================================
+   UTILITIES
+   ============================================== */
+.hidden {
+  display: none !important;
+}
+
+/* ==============================================
+   FORM ERROR BANNERS
+   ============================================== */
+.error-msg {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.16s ease,
+              visibility 0s linear 0.2s;
+}
+
+.error-msg.is-visible {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.16s ease,
+              visibility 0s linear 0s;
+}
+
+.error-msg-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.error-msg-text {
+  color: var(--neon-red);
+  text-shadow: 0 0 5px var(--neon-red-glow);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.form-error .error-msg-text {
+  padding-top: 0.65rem;
+  padding-bottom: 0.1rem;
+}
+
+.edit-error .error-msg-text {
+  padding-bottom: 1.25rem;
+}
+
+.settings-error .error-msg-text {
+  padding-bottom: 1rem;
+}

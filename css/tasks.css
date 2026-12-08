@@ -1,0 +1,387 @@
+/* ==============================================
+   TASKS MONITORING BOARD
+   ============================================== */
+.tasks-section {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--border-radius);
+  padding: 0.75rem 1rem;
+  min-height: 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--neon-text-dim);
+}
+
+.tasks-list-header {
+  display: grid;
+  grid-template-columns: 250px 120px 170px 1fr minmax(230px, max-content);
+  gap: 1rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border-neon);
+  color: var(--neon-text-dim);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-grow: 1;
+  margin-top: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+/* ==============================================
+   TASK ROW COMPONENT
+   ============================================== */
+.task-row {
+  display: grid;
+  grid-template-columns: 250px 120px 170px 1fr minmax(230px, max-content);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border-neon);
+  transition: background-color 0.3s ease, border-bottom-color 0.3s ease;
+  background-color: transparent;
+}
+
+.task-row:hover {
+  background-color: var(--bg-surface-hover);
+  border-bottom-color: var(--neon-cyan-glow);
+}
+
+.glow-done-effect {
+  animation: row-done-glow 0.8s ease-out;
+}
+
+.task-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.status-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.status-light.safe {
+  background-color: var(--neon-green);
+  box-shadow: 0 0 6px var(--neon-green);
+}
+
+.status-light.warning {
+  background-color: var(--neon-amber);
+  box-shadow: 0 0 6px var(--neon-amber);
+}
+
+.status-light.critical {
+  background-color: var(--neon-red);
+  box-shadow: 0 0 8px var(--neon-red);
+  animation: pulse-light 1s infinite alternate;
+}
+
+.status-light.overdue {
+  background-color: var(--neon-red);
+  box-shadow: 0 0 8px var(--neon-red);
+}
+
+.task-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.task-name {
+  font-family: var(--font-display);
+  font-weight: bold;
+  color: var(--neon-text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-sub {
+  font-size: 0.65rem;
+  color: var(--neon-text-dim);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-category {
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.task-sub-separator {
+  opacity: 0.6;
+  margin: 0 0.15rem;
+}
+
+.task-interval {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 4px var(--neon-cyan-glow);
+}
+
+.task-last-done {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-text {
+  font-size: 0.8rem;
+  color: var(--neon-text);
+}
+
+.relative-text {
+  font-size: 0.65rem;
+  color: var(--neon-text-dim);
+  margin-top: 2px;
+}
+
+.task-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.countdown-timer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 0.75rem;
+}
+
+.countdown-values {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.time-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+}
+
+.due-date-val {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon-text-dim);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.time-val.safe {
+  color: var(--neon-cyan);
+}
+
+.time-val.warning {
+  color: var(--neon-amber);
+}
+
+.time-val.critical {
+  color: var(--neon-red);
+  text-shadow: 0 0 6px var(--neon-red-glow);
+  animation: text-pulse 1.2s infinite alternate;
+}
+
+.time-val.overdue {
+  color: var(--neon-red);
+  text-shadow: 0 0 5px var(--neon-red-glow);
+}
+
+.pct-val {
+  font-size: 0.7rem;
+  color: var(--neon-text-dim);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border-neon);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(var(--progress, 1));
+  transform-origin: left;
+  transition: transform 0.5s ease-out, background-color 0.5s ease;
+}
+
+.progress-bar-fill.safe {
+  background: linear-gradient(90deg, #00bfff, var(--neon-cyan));
+  box-shadow: 0 0 6px var(--neon-cyan-glow);
+}
+
+.progress-bar-fill.warning {
+  background: linear-gradient(90deg, #d48800, var(--neon-amber));
+  box-shadow: 0 0 6px var(--neon-amber-glow);
+}
+
+.progress-bar-fill.critical {
+  background: linear-gradient(90deg, #cc0033, var(--neon-red));
+  box-shadow: 0 0 8px var(--neon-red-glow);
+}
+
+.progress-bar-fill.overdue {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--neon-red) 0 6px,
+    var(--neon-red-dim) 6px 12px
+  );
+  box-shadow: none;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* ==============================================
+   DONE DROPDOWN POPOVER
+   ============================================== */
+.done-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 190px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--neon-green);
+  border-radius: var(--border-radius);
+  box-shadow: 0 0 15px var(--neon-green-glow), 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdown-enter 0.15s ease-out;
+}
+
+.done-dropdown.open-upwards {
+  top: auto;
+  bottom: calc(100% + 6px);
+  animation: dropdown-enter-upwards 0.15s ease-out;
+}
+
+.done-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--neon-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.done-dropdown-item:hover {
+  background-color: var(--neon-green-dim);
+  color: var(--neon-green);
+}
+
+.done-dropdown-item + .done-dropdown-item {
+  border-top: 1px solid var(--border-neon);
+}
+
+.done-dropdown-icon {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  width: 1.1rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.done-dropdown-icon svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+
+/* ==============================================
+   EMPTY STATE COMPONENT
+   ============================================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  padding: 3rem;
+  text-align: center;
+}
+
+.empty-glow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon-amber);
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 8px var(--neon-amber-glow)) drop-shadow(0 0 18px var(--neon-amber-glow));
+  animation: pulse-light 2s infinite alternate;
+}
+
+.empty-text {
+  font-family: var(--font-display);
+  font-weight: bold;
+  color: var(--neon-text);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+.empty-subtext {
+  font-size: 0.75rem;
+  color: var(--neon-text-dim);
+}
